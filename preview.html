@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SparkClean Pro Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Manrope', 'sans-serif'],
+            },
+            colors: {
+              primary: '#18181b', // Zinc 900 (Soft Black)
+              secondary: '#78716c', // Stone 500
+              cream: '#fafaf9', // Stone 50
+              luxury: '#e7e5e4', // Stone 200
+            },
+            animation: {
+              'float': 'float 10s ease-in-out infinite',
+              'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                '50%': { transform: 'translateY(-20px) rotate(2deg)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      /* Premium Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fafaf9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d6d3d1;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #a8a29e;
+      }
+      
+      /* Cinematic Glass */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+      
+      .glass-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .glass-card-hover:hover {
+        background: rgba(255, 255, 255, 0.8);
+        border-color: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        transform: translateY(-5px);
+      }
+      
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      /* Custom Animations for Preview */
+      .fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .delay-100 { animation-delay: 0.1s; }
+      .delay-200 { animation-delay: 0.2s; }
+      .delay-300 { animation-delay: 0.3s; }
+      .delay-400 { animation-delay: 0.4s; }
+      .delay-500 { animation-delay: 0.5s; }
+
+      /* Particle Animation */
+      .particle {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        filter: blur(0.5px);
+        animation: floatParticle 20s linear infinite;
+      }
+
+      @keyframes floatParticle {
+        0% { transform: translate(0, 0); opacity: 0; }
+        20% { opacity: 0.5; }
+        80% { opacity: 0.5; }
+        100% { transform: translate(100px, -100px); opacity: 0; }
+      }
+    </style>
+</head>
+<body class="bg-cream text-primary antialiased overflow-x-hidden selection:bg-black selection:text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent py-6">
+      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="text-2xl font-bold tracking-tighter text-primary z-50">
+          SparkClean<span class="text-secondary font-light">Pro</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-10">
+            <a href="#" class="text-sm font-medium text-primary/70 hover:text-primary transition-colors duration-300">Home</a>
+            <a href="#services" class="text-sm font-medium text-primary/70 hover:text-primary transition-colors duration-300">Services</a>
+            <a href="#pricing" class="text-sm font-medium text-primary/70 hover:text-primary transition-colors duration-300">Pricing</a>
+            <a href="#testimonials" class="text-sm font-medium text-primary/70 hover:text-primary transition-colors duration-300">Reviews</a>
+            <a href="#footer" class="text-sm font-medium text-primary/70 hover:text-primary transition-colors duration-300">Contact</a>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#" class="text-sm font-medium text-primary hover:text-secondary transition-colors">
+            Log in
+          </a>
+          <a href="#pricing" class="px-6 py-2.5 rounded-full bg-primary text-white hover:bg-black transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl hover:scale-105 active:scale-95">
+            Book Now
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-primary z-50">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Overlay -->
+      <div id="mobile-menu" class="fixed inset-0 bg-cream/95 backdrop-blur-xl z-40 flex flex-col items-center justify-center space-y-8 md:hidden hidden opacity-0 transition-opacity duration-300">
+          <a href="#" class="mobile-link text-2xl font-light text-primary hover:text-secondary">Home</a>
+          <a href="#services" class="mobile-link text-2xl font-light text-primary hover:text-secondary">Services</a>
+          <a href="#pricing" class="mobile-link text-2xl font-light text-primary hover:text-secondary">Pricing</a>
+          <a href="#testimonials" class="mobile-link text-2xl font-light text-primary hover:text-secondary">Reviews</a>
+          <a href="#footer" class="mobile-link text-2xl font-light text-primary hover:text-secondary">Contact</a>
+          <a href="#pricing" class="mobile-link mt-4 px-8 py-3 rounded-full bg-primary text-white font-medium text-lg">Book Now</a>
+      </div>
+    </nav>
+
+    <main>
+        <!-- Hero -->
+        <section class="relative h-screen w-full overflow-hidden flex items-center justify-center perspective-1000">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=2000" alt="Luxury Interior" class="w-full h-full object-cover scale-110" />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-black/40"></div>
+                <div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+            </div>
+
+            <!-- Particles -->
+            <div class="absolute inset-0 z-10 pointer-events-none overflow-hidden" id="particles-container">
+                <!-- Particles injected via JS -->
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-20 text-center px-6 max-w-5xl mx-auto flex flex-col items-center fade-in-up">
+                <!-- Badge -->
+                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full py-2 px-6 mb-8 shadow-2xl fade-in-up">
+                    <div class="flex -space-x-3">
+                        <img src="https://i.pravatar.cc/100?img=11" class="w-8 h-8 rounded-full border-2 border-white/50" alt="Client" />
+                        <img src="https://i.pravatar.cc/100?img=12" class="w-8 h-8 rounded-full border-2 border-white/50" alt="Client" />
+                        <img src="https://i.pravatar.cc/100?img=13" class="w-8 h-8 rounded-full border-2 border-white/50" alt="Client" />
+                    </div>
+                    <div class="flex flex-col items-start text-xs text-white">
+                        <div class="flex text-yellow-400 gap-0.5">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        </div>
+                        <span class="font-medium tracking-wide text-white/90">Trusted by 400+ Clients</span>
+                    </div>
+                </div>
+
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold text-white mb-6 tracking-tighter drop-shadow-2xl fade-in-up delay-200" style="text-shadow: 0 10px 30px rgba(0,0,0,0.5)">
+                    Cleaning. Care. <br/>Comfort.
+                </h1>
+
+                <p class="text-xl md:text-2xl text-white/90 font-light mb-10 max-w-2xl leading-relaxed drop-shadow-lg fade-in-up delay-300">
+                    Experience the ultimate peace of mind with our premium cleaning service designed for modern living.
+                </p>
+
+                <div class="flex flex-col md:flex-row gap-6 perspective-500 fade-in-up delay-400">
+                    <a href="#pricing" class="group relative bg-white text-primary px-10 py-5 rounded-full font-bold text-lg shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/50 flex items-center gap-3 overflow-hidden transition-colors duration-300 hover:scale-110 transition-transform">
+                        <span class="relative z-10 flex items-center gap-2">
+                            Book a Cleaning
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom Gradient -->
+            <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-cream to-transparent z-10"></div>
+        </section>
+
+        <!-- Stats -->
+        <div class="relative z-30 -mt-20 px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="glass-panel rounded-3xl p-8 shadow-[0_20px_80px_rgba(0,0,0,0.1)] flex flex-wrap justify-between items-center gap-8 md:gap-0 fade-in-up delay-500">
+                    <div class="flex-1 text-center md:border-r border-primary/10 last:border-none min-w-[140px] hover:scale-110 transition-transform duration-300">
+                        <div class="text-3xl md:text-4xl font-bold text-primary mb-1 tracking-tight">450+</div>
+                        <div class="text-xs md:text-sm font-medium text-secondary uppercase tracking-widest">Homes Cleaned</div>
+                    </div>
+                    <div class="flex-1 text-center md:border-r border-primary/10 last:border-none min-w-[140px] hover:scale-110 transition-transform duration-300">
+                        <div class="text-3xl md:text-4xl font-bold text-primary mb-1 tracking-tight">€500k+</div>
+                        <div class="text-xs md:text-sm font-medium text-secondary uppercase tracking-widest">Value Delivered</div>
+                    </div>
+                    <div class="flex-1 text-center md:border-r border-primary/10 last:border-none min-w-[140px] hover:scale-110 transition-transform duration-300">
+                        <div class="text-3xl md:text-4xl font-bold text-primary mb-1 tracking-tight">98%</div>
+                        <div class="text-xs md:text-sm font-medium text-secondary uppercase tracking-widest">Satisfaction Rate</div>
+                    </div>
+                    <div class="flex-1 text-center md:border-r border-primary/10 last:border-none min-w-[140px] hover:scale-110 transition-transform duration-300">
+                        <div class="text-3xl md:text-4xl font-bold text-primary mb-1 tracking-tight">5+</div>
+                        <div class="text-xs md:text-sm font-medium text-secondary uppercase tracking-widest">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services -->
+        <section id="services" class="py-32 bg-cream relative overflow-hidden">
+            <div class="absolute top-20 left-0 w-[500px] h-[500px] bg-luxury rounded-full blur-[120px] opacity-50 mix-blend-multiply"></div>
+            <div class="absolute bottom-20 right-0 w-[600px] h-[600px] bg-stone-200 rounded-full blur-[120px] opacity-50 mix-blend-multiply"></div>
+
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-bold text-primary mb-6 tracking-tight">Curated Cleaning Services</h2>
+                    <p class="text-secondary text-lg max-w-2xl mx-auto font-light">Designed for discerning clients who value quality, discretion, and attention to detail.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="group relative p-8 rounded-3xl border border-white/40 bg-white/40 backdrop-blur-sm transition-all duration-500 cursor-pointer hover:-translate-y-3 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1),0_0_30px_rgba(255,255,255,0.6)] hover:bg-white/80 hover:border-white/80">
+                        <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/60 shadow-sm flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-500 ease-out border border-white/50">
+                            <i data-lucide="home" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="relative z-10 text-xl font-bold text-primary mb-3 group-hover:translate-x-1 transition-transform duration-300">Home Cleaning</h3>
+                        <p class="relative z-10 text-secondary text-sm leading-relaxed group-hover:text-primary/80 transition-colors duration-300">Routine housekeeping tailored to your lifestyle and schedule.</p>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="group relative p-8 rounded-3xl border border-white/40 bg-white/40 backdrop-blur-sm transition-all duration-500 cursor-pointer hover:-translate-y-3 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1),0_0_30px_rgba(255,255,255,0.6)] hover:bg-white/80 hover:border-white/80">
+                        <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/60 shadow-sm flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-500 ease-out border border-white/50">
+                            <i data-lucide="building-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="relative z-10 text-xl font-bold text-primary mb-3 group-hover:translate-x-1 transition-transform duration-300">Office Cleaning</h3>
+                        <p class="relative z-10 text-secondary text-sm leading-relaxed group-hover:text-primary/80 transition-colors duration-300">Maintain a pristine workspace to boost productivity and morale.</p>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="group relative p-8 rounded-3xl border border-white/40 bg-white/40 backdrop-blur-sm transition-all duration-500 cursor-pointer hover:-translate-y-3 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1),0_0_30px_rgba(255,255,255,0.6)] hover:bg-white/80 hover:border-white/80">
+                        <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/60 shadow-sm flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-500 ease-out border border-white/50">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="relative z-10 text-xl font-bold text-primary mb-3 group-hover:translate-x-1 transition-transform duration-300">Deep Cleaning</h3>
+                        <p class="relative z-10 text-secondary text-sm leading-relaxed group-hover:text-primary/80 transition-colors duration-300">A thorough top-to-bottom clean for a complete reset.</p>
+                    </div>
+                    <!-- Service 4 -->
+                    <div class="group relative p-8 rounded-3xl border border-white/40 bg-white/40 backdrop-blur-sm transition-all duration-500 cursor-pointer hover:-translate-y-3 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1),0_0_30px_rgba(255,255,255,0.6)] hover:bg-white/80 hover:border-white/80">
+                        <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/60 shadow-sm flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-500 ease-out border border-white/50">
+                            <i data-lucide="sofa" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="relative z-10 text-xl font-bold text-primary mb-3 group-hover:translate-x-1 transition-transform duration-300">Carpet & Sofa</h3>
+                        <p class="relative z-10 text-secondary text-sm leading-relaxed group-hover:text-primary/80 transition-colors duration-300">Revive your fabrics with our specialized steam treatment.</p>
+                    </div>
+                    <!-- Service 5 -->
+                    <div class="group relative p-8 rounded-3xl border border-white/40 bg-white/40 backdrop-blur-sm transition-all duration-500 cursor-pointer hover:-translate-y-3 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1),0_0_30px_rgba(255,255,255,0.6)] hover:bg-white/80 hover:border-white/80">
+                        <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/60 shadow-sm flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-500 ease-out border border-white/50">
+                            <i data-lucide="box" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="relative z-10 text-xl font-bold text-primary mb-3 group-hover:translate-x-1 transition-transform duration-300">Move-In / Move-Out</h3>
+                        <p class="relative z-10 text-secondary text-sm leading-relaxed group-hover:text-primary/80 transition-colors duration-300">Seamless transitions with guaranteed deposit-back cleaning.</p>
+                    </div>
+                    <!-- Service 6 -->
+                    <div class="group relative p-8 rounded-3xl border border-white/40 bg-white/40 backdrop-blur-sm transition-all duration-500 cursor-pointer hover:-translate-y-3 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1),0_0_30px_rgba(255,255,255,0.6)] hover:bg-white/80 hover:border-white/80">
+                        <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/60 shadow-sm flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-500 ease-out border border-white/50">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="relative z-10 text-xl font-bold text-primary mb-3 group-hover:translate-x-1 transition-transform duration-300">Sanitization</h3>
+                        <p class="relative z-10 text-secondary text-sm leading-relaxed group-hover:text-primary/80 transition-colors duration-300">Hospital-grade disinfection for maximum safety and hygiene.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="py-32 relative bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-20 items-center">
+                    <div>
+                        <h2 class="text-4xl md:text-6xl font-bold text-primary mb-8 leading-tight">
+                            Why <span class="text-secondary italic font-serif">SparkClean?</span>
+                        </h2>
+                        <p class="text-lg text-secondary mb-12 font-light leading-relaxed">
+                            We believe a clean home is the foundation of a clear mind. Our service goes beyond the surface to create a sanctuary for you and your family.
+                        </p>
+
+                        <div class="grid sm:grid-cols-2 gap-x-8 gap-y-12">
+                            <div class="flex flex-col gap-4">
+                                <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-primary shadow-sm">
+                                    <i data-lucide="user-check" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-primary mb-2">Trusted Professionals</h4>
+                                    <p class="text-sm text-secondary leading-relaxed">Rigorously vetted and trained experts you can trust in your personal space.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-primary shadow-sm">
+                                    <i data-lucide="leaf" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-primary mb-2">Eco-Friendly Products</h4>
+                                    <p class="text-sm text-secondary leading-relaxed">Safe, non-toxic cleaning solutions for a healthy home environment.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-primary shadow-sm">
+                                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-primary mb-2">100% Satisfaction</h4>
+                                    <p class="text-sm text-secondary leading-relaxed">We don't stop until every corner meets our gold standard.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-primary shadow-sm">
+                                    <i data-lucide="shield" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-primary mb-2">Fully Insured</h4>
+                                    <p class="text-sm text-secondary leading-relaxed">Complete peace of mind with our comprehensive liability coverage.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative h-[600px] rounded-[3rem] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581578731117-104f2a41272c?auto=format&fit=crop&q=80&w=1000" alt="Clean Aesthetic" class="w-full h-full object-cover" />
+                        
+                        <!-- Glass Overlay Card -->
+                        <div class="absolute bottom-10 left-10 right-10 glass-panel p-8 rounded-3xl">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs uppercase tracking-widest text-secondary mb-1">Next Available Slot</p>
+                                    <p class="text-xl font-bold text-primary">Tomorrow, 9:00 AM</p>
+                                </div>
+                                <button class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing" class="py-32 bg-cream">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-bold text-primary mb-4">Transparent Investment</h2>
+                    <p class="text-secondary font-light">Select the level of care your home deserves.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Essential -->
+                    <div class="relative p-10 rounded-3xl border transition-all duration-300 bg-transparent border-primary/5 hover:bg-white hover:border-primary/10">
+                        <div class="text-center mb-8">
+                            <h3 class="text-lg font-medium text-secondary mb-2">Essential</h3>
+                            <div class="text-5xl font-bold text-primary mb-2">$89</div>
+                            <p class="text-sm text-secondary/70">For maintaining a tidy space.</p>
+                        </div>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Weekly or Bi-weekly</li>
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Surface cleaning</li>
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Dusting & Vacuuming</li>
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Kitchen & Bath sanitization</li>
+                        </ul>
+                        <button class="w-full py-4 rounded-xl font-bold text-sm transition-all duration-300 bg-luxury/30 text-primary hover:bg-primary hover:text-white">Choose Plan</button>
+                    </div>
+
+                    <!-- Premium -->
+                    <div class="relative p-10 rounded-3xl border transition-all duration-300 bg-white border-primary/10 shadow-2xl shadow-stone-200 scale-105 z-10">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white text-xs font-bold px-4 py-1 rounded-full tracking-widest uppercase">Recommended</div>
+                        <div class="text-center mb-8">
+                            <h3 class="text-lg font-medium text-secondary mb-2">Premium</h3>
+                            <div class="text-5xl font-bold text-primary mb-2">$149</div>
+                            <p class="text-sm text-secondary/70">Our most popular deep clean.</p>
+                        </div>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> All Essential features</li>
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Deep scrub of bathrooms</li>
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Interior windows</li>
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Linen change</li>
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Eco-friendly supplies</li>
+                        </ul>
+                        <button class="w-full py-4 rounded-xl font-bold text-sm transition-all duration-300 bg-primary text-white hover:bg-black shadow-lg">Choose Plan</button>
+                    </div>
+
+                    <!-- Signature -->
+                    <div class="relative p-10 rounded-3xl border transition-all duration-300 bg-transparent border-primary/5 hover:bg-white hover:border-primary/10">
+                        <div class="text-center mb-8">
+                            <h3 class="text-lg font-medium text-secondary mb-2">Signature</h3>
+                            <div class="text-5xl font-bold text-primary mb-2">$299</div>
+                            <p class="text-sm text-secondary/70">The ultimate home reset.</p>
+                        </div>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> All Premium features</li>
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Inside oven & fridge</li>
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Cabinet organization</li>
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Balcony cleaning</li>
+                            <li class="flex items-start gap-3 text-sm text-primary/80"><i data-lucide="check" class="w-5 h-5 shrink-0 text-primary"></i> Priority scheduling</li>
+                        </ul>
+                        <button class="w-full py-4 rounded-xl font-bold text-sm transition-all duration-300 bg-luxury/30 text-primary hover:bg-primary hover:text-white">Choose Plan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="py-32 bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-3 gap-10">
+                    <div class="flex flex-col justify-between">
+                        <div class="mb-6">
+                            <span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span>
+                        </div>
+                        <p class="text-xl md:text-2xl font-light text-primary leading-relaxed mb-8">"The attention to detail is simply unmatched. They treat my home with the same care I do. Absolutely recommended."</p>
+                        <div>
+                            <div class="font-bold text-primary">Eleanor Rigby</div>
+                            <div class="text-sm text-secondary">Architect</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-between">
+                        <div class="mb-6">
+                            <span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span>
+                        </div>
+                        <p class="text-xl md:text-2xl font-light text-primary leading-relaxed mb-8">"Professional, discreet, and incredibly thorough. Walking into my home after SparkClean has been there is the highlight of my week."</p>
+                        <div>
+                            <div class="font-bold text-primary">James Holden</div>
+                            <div class="text-sm text-secondary">CEO</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-between">
+                        <div class="mb-6">
+                            <span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span><span class="text-yellow-400 text-lg">★</span>
+                        </div>
+                        <p class="text-xl md:text-2xl font-light text-primary leading-relaxed mb-8">"Finally, a cleaning service that understands the nuances of modern materials. Eco-friendly and effective."</p>
+                        <div>
+                            <div class="font-bold text-primary">Sarah Connors</div>
+                            <div class="text-sm text-secondary">Designer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-cream border-t border-primary/5 pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-2">
+                    <a href="#" class="text-2xl font-bold tracking-tighter text-primary block mb-6">
+                        SparkClean<span class="text-secondary font-light">Pro</span>
+                    </a>
+                    <p class="text-secondary max-w-sm leading-relaxed font-light">
+                        Elevating the standard of cleanliness for homes and offices. 
+                        Experience the luxury of time and purity.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-primary font-bold mb-6">Company</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-secondary hover:text-primary transition-colors">About</a></li>
+                        <li><a href="#" class="text-secondary hover:text-primary transition-colors">Services</a></li>
+                        <li><a href="#" class="text-secondary hover:text-primary transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-secondary hover:text-primary transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-primary font-bold mb-6">Connect</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-2 group cursor-pointer">
+                            <i data-lucide="instagram" class="w-5 h-5 text-secondary group-hover:text-primary transition-colors"></i>
+                            <span class="text-secondary group-hover:text-primary transition-colors">Instagram</span>
+                        </li>
+                        <li class="flex items-center gap-2 group cursor-pointer">
+                            <i data-lucide="twitter" class="w-5 h-5 text-secondary group-hover:text-primary transition-colors"></i>
+                            <span class="text-secondary group-hover:text-primary transition-colors">Twitter</span>
+                        </li>
+                        <li class="flex items-center gap-2 group cursor-pointer">
+                            <i data-lucide="facebook" class="w-5 h-5 text-secondary group-hover:text-primary transition-colors"></i>
+                            <span class="text-secondary group-hover:text-primary transition-colors">Facebook</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-primary/5">
+                <div class="text-secondary text-sm mb-4 md:mb-0">
+                    © 2025 SparkClean Pro. All rights reserved.
+                </div>
+                <a href="#" class="flex items-center gap-2 text-sm font-bold text-primary hover:text-secondary transition-colors">
+                    Back to Top <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // Small delay to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                mobileMenu.classList.toggle('opacity-0');
+            }, 10);
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('opacity-0');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/70', 'backdrop-blur-xl', 'border-b', 'border-white/20', 'shadow-sm', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6');
+            } else {
+                navbar.classList.remove('bg-white/70', 'backdrop-blur-xl', 'border-b', 'border-white/20', 'shadow-sm', 'py-4');
+                navbar.classList.add('bg-transparent', 'py-6');
+            }
+        });
+
+        // Particle Generation
+        const container = document.getElementById('particles-container');
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.width = '4px';
+            particle.style.height = '4px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDuration = (15 + Math.random() * 20) + 's';
+            particle.style.animationDelay = (Math.random() * 5) + 's';
+            container.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

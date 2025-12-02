@@ -1,0 +1,8 @@
+/* @tailwind directives removed as we are using CDN */
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
